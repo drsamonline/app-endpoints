@@ -5,7 +5,9 @@
   "description": "Endpoints — find the right free API for a job: an offline directory filterable by auth, CORS and HTTPS.",
   "scripts": {
     "test": "node test-node.js",
-    "data": "python3 tools/build-data.py"
+    "data": "python3 tools/build-data.py",
+    "liveness": "python3 tools/check-liveness.py",
+    "liveness:test": "python3 tools/test-liveness.py"
   },
   "dependencies": {},
   "license": "SEE LICENSE IN LICENSE"

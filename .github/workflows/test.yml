@@ -17,3 +17,13 @@ jobs:
       - name: Run tests (if any)
         run: |
           if [ -f test-node.js ]; then node test-node.js; else echo "no tests yet"; fi
+
+      # The liveness checker's own proof. No network needed: the outage rule, the
+      # five verdicts and the "the record is not ours to edit" check are all
+      # exercised against a patched probe. The one real probe is allowed to come
+      # back unknown on a runner without egress, and says so.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The liveness checker
+        run: python3 tools/test-liveness.py

@@ -70,6 +70,24 @@ the bundle cannot drift from the record it claims to be.
 - **Corrupt saved state** — reported as corrupt with an excerpt and a reset; never rendered as
   "you have no pins".
 
+## Keeping it current
+
+The directory is a snapshot, and an API that died a year ago reads exactly like one that answered
+this morning. `tools/check-liveness.py` asks each host, and writes a verdict sidecar without
+touching the generated record:
+
+```sh
+python3 tools/check-liveness.py --limit 20      # a sample
+python3 tools/check-liveness.py --workers 8     # all 2,214, bounded
+python3 tools/check-liveness.py --report        # summarise the last run
+```
+
+Five verdicts, and the two that matter are the ones a naive checker gets wrong: **gated**
+(401/403/429 — the host answered and wants a key, which is most free APIs) is not **gone**, and
+**unknown** (timeout, DNS, refused) is never a verdict about the host — only about this machine.
+If ten probes in a row cannot reach their host the run stops and says the network is unavailable,
+instead of writing 2,214 false "dead" rows.
+
 ## Test it
 
 ```sh
