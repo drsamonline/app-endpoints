@@ -111,6 +111,13 @@ red.
 | More apps | [drsamonline.github.io](https://drsamonline.github.io/) |
 | Email | [sohilmomin2000@gmail.com](mailto:sohilmomin2000@gmail.com) |
 
+## Tests
+
+```
+node test-node.js
+101 passed, 0 failed
+```
+
 ## Licence
 
 PolyForm Noncommercial 1.0.0 · © 2026 Dr Sohil Momin. The **dataset** is MIT and carries its own
